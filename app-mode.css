@@ -96,6 +96,8 @@ html.app-mode .modal-sheet .report > .note.f-hint { display: none; }
 /* Điện nước trong hợp đồng / giao phòng: nhãn · cách tính · số tiền trên một hàng */
 html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) { display: grid; grid-template-columns: 38px minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px; align-items: center; margin-top: 6px; }
 html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > label { margin: 0; }
+/* EN: "Electricity" dài hơn "Điện", nới cột nhãn cho khỏi cắt chữ (tester 25/11) */
+html.app-mode[lang=en] .modal-sheet .utility-row:has(> select[name^=umethod_]) { grid-template-columns: 70px minmax(0, 1.2fr) minmax(0, 1fr); }
 html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > input[hidden] { display: none; }
 html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > label { grid-column: 1; grid-row: 1; } html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > select { grid-column: 2; grid-row: 1; } html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > input { grid-column: 3; grid-row: 1; }
 html.app-mode .modal-sheet label.user-check, html.app-mode .modal-sheet .amenity-row label, html.app-mode .modal-sheet .utility-row label { margin: 0; }
@@ -109,6 +111,9 @@ html.app-mode .modal-sheet label.user-check, html.app-mode .modal-sheet .amenity
 /* Thẻ chi tiết vật dụng nằm ngay dưới món được tick */
 html.app-mode .modal-sheet .asset-card { margin: 4px 0 8px; padding: 8px 10px 10px; border-radius: 12px; }
 html.app-mode .modal-sheet .asset-card > strong { font-size: 14px; }
+/* Ô chọn ảnh vật dụng: chỉ còn nút, tên ảnh đã ghi ở dòng dưới; tình trạng rộng hơn để không cắt chữ */
+html.app-mode .modal-sheet .asset-card input[type=file] { color: transparent; border: 0; background: none; padding: 0; box-shadow: none; }
+html.app-mode .modal-sheet .asset-card .f-cell:has(> select) { flex: 1.5 1 0; }
 html.app-mode .modal-sheet .asset-card small { display: block; font-size: 11px; color: #6f746f; margin-top: 3px; }
 html.app-mode .modal-sheet .asset-condnote { margin-top: 6px; } html.app-mode .modal-sheet .asset-condnote[hidden] { display: none; }
 html.app-mode .modal-sheet .amenity-pick { padding: 2px 10px; }
@@ -223,11 +228,13 @@ html.app-mode .modal-sheet input[type=file]::file-selector-button { margin-right
 :is(#tenantHome2,#tenantReq) .work-dot.dot-room{background:#f08a24}
 :is(#tenantHome2,#tenantReq) .work-main{gap:2px}
 :is(#tenantHome2,#tenantReq) .work-title{font-size:11.5px;font-weight:600;color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
-:is(#tenantHome2,#tenantReq) .work-sub{font-size:10px;color:#7d837f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#tenantHome2,#tenantReq) .work-sub{font-size:10px;color:#7d837f;white-space:normal}
 :is(#tenantHome2,#tenantReq) .work-action{height:27px;padding:0 12px;border-radius:999px;font-size:10.5px;font-weight:600;border:0;background:#e3eee6;color:var(--ink);box-shadow:none;white-space:nowrap;flex:none}
 :is(#tenantHome2,#tenantReq) .work-action.tone-amber{background:#fbe8cc;color:#7a4a12}
 :is(#tenantHome2,#tenantReq) .work-action.tone-rose{background:#f9dcd8;color:#8c2f28}
 :is(#tenantHome2,#tenantReq) .work-action.tone-plain{background:#fffdf9;color:var(--ink);border:1px solid #efe6da;box-shadow:0 1px 3px #6e50281a}
+/* Anh 01/12: dòng chờ người khác làm có nút Xem màu xám (khác màu nút việc của mình) */
+#workCenter .work-action.tone-gray,.work-row .work-action.tone-gray{background:#ecebe7;color:#6b6b63;border:0;box-shadow:none}
 :is(#tenantHome2,#tenantReq) .work-chevron{width:8px;font-size:0;display:grid;place-items:center;flex:none;margin-left:1px}
 :is(#tenantHome2,#tenantReq) .work-chevron::before{content:'';width:6px;height:6px;border-top:1.6px solid #7d837f;border-right:1.6px solid #7d837f;transform:rotate(45deg);flex:none}
 :is(#tenantHome2,#tenantReq) .history-amount{font-size:10px;color:#7d837f;flex:none}
@@ -238,7 +245,7 @@ html.app-mode .modal-sheet input[type=file]::file-selector-button { margin-right
 :is(#tenantHome2,#tenantReq) .work-count.urgent{background:#e0453a;color:#fff}
 :is(#tenantHome2,#tenantReq) .app-fb-open{position:relative}
 :is(#tenantHome2,#tenantReq) .app-fb-open b{position:absolute;top:-7px;right:-7px;margin:0;box-shadow:0 0 0 1.5px #fcf8f3}
-#tenantPortal.th2>#tenantViolations,#tenantPortal.th2>#tenantDueCard,#tenantPortal.th2>#tenantPriorityAlerts,#tenantPortal.th2>.tenant-actions,#tenantPortal.th2>#tenantReceipts,#tenantPortal.th2>#tenantTodo,#tenantPortal.th2>#tenantComplaints,#tenantPortal.th2>#tenantNotices,#tenantPortal.th2>#tenantConfirmBox,#tenantPortal.th2>#tenantLeaseChoice,#tenantPortal.th2>.tenant-card:has(#tenantFullTimeline){display:none!important}
+#tenantPortal>#tenantViolations,#tenantPortal>#tenantDueCard,#tenantPortal>#tenantPriorityAlerts,#tenantPortal>.tenant-actions,#tenantPortal>#tenantReceipts,#tenantPortal>#tenantTodo,#tenantPortal>#tenantComplaints,#tenantPortal>#tenantNotices,#tenantPortal>#tenantConfirmBox,#tenantPortal>#tenantLeaseChoice,#tenantPortal>.tenant-card:has(#tenantFullTimeline){display:none!important}
 #tenantHome2{margin:6px 0 0}
 :is(#tenantHome2,#tenantReq) .th-money{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 16px;padding:11px 14px;border-radius:16px;background:var(--glass-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #ffffffcc;box-shadow:var(--shadow);font-size:12.5px;color:var(--ink)}
 :is(#tenantHome2,#tenantReq) .th-money b{font-size:14px}
@@ -275,7 +282,7 @@ html.app-mode .modal-sheet input[type=file]::file-selector-button { margin-right
 .rate-why{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .rate-why button{border:1px solid #e4dccf;border-radius:999px;padding:6px 12px;background:#fff;font-size:12px}
 .rate-why button.on{background:#1d3b2f;color:#fff;border-color:#1d3b2f}
-.rate-row{width:100%;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.rate-row{width:100%;border:0;background:none;text-align:left;cursor:pointer;font:inherit;font-size:12px}
 .rate-emo{margin-right:6px}
 
 /* Hàng nút cuối bảng ghim ở đáy (khớp lề dưới 14px của bảng trong app) */
@@ -284,6 +291,7 @@ html.app-mode .modal-sheet > .modal-actions:last-child { bottom: -14px; margin-t
 /* Tab Yêu cầu của khách (14/11): chỉ hiện cho khách */
 .phone .tabs .tab[data-id=requests]{display:none!important}
 body.tr-on .phone .tabs .tab[data-id=requests]{display:flex!important}
+body.tenant-gone .phone .tabs .tab[data-id=rooms]{display:none!important}
 .tabs .tab[data-id=requests]{--ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M8.5 4.5H7A2 2 0 0 0 5 6.5v13A2 2 0 0 0 7 21.5h10a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2h-1.5'/><rect x='8.5' y='2.8' width='7' height='3.4' rx='1.2'/><path d='M12 10.5v6M9 13.5h6'/></svg>");--ic-on:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' fill-rule='evenodd' d='M7 3.7h1.1A2 2 0 0 1 10 2h4a2 2 0 0 1 1.9 1.7H17a2.8 2.8 0 0 1 2.8 2.8v13a2.8 2.8 0 0 1-2.8 2.8H7a2.8 2.8 0 0 1-2.8-2.8v-13A2.8 2.8 0 0 1 7 3.7zM11.2 10.5v2.2H9a.8.8 0 0 0 0 1.6h2.2v2.2a.8.8 0 0 0 1.6 0v-2.2H15a.8.8 0 0 0 0-1.6h-2.2v-2.2a.8.8 0 0 0-1.6 0z'/></svg>")}
 #tenantReq{padding-bottom:90px}
 #tenantReq .tr-head{margin-bottom:14px}
@@ -293,10 +301,13 @@ body.tr-on .phone .tabs .tab[data-id=requests]{display:flex!important}
 #tenantReq .tr-btn.off{opacity:.45;cursor:default}
 #tenantReq .tr-ic{width:36px;height:36px;border-radius:12px;background:#e3eee6;display:grid;place-items:center}
 #tenantReq .tr-ic::before{content:'';width:20px;height:20px;background:#174a37;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-#tenantReq .tr-repair{background:#f9dcd8}#tenantReq .tr-repair::before{background:#8c2f28;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M14.7 6.3a4 4 0 0 0-5.3 5.3L4 17v3h3l5.4-5.4a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.4-.4-2.6z'/></svg>")}
+#tenantReq .tr-report{background:#f9dcd8}#tenantReq .tr-report::before{background:#8c2f28;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z'/><path d='M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11'/></svg>")}
+#tenantReq .tr-feedback{background:#dcebf7}#tenantReq .tr-feedback::before{background:#1f4f7a;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4.5 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'/><path d='M8.5 9.5h7M8.5 12.5h4.5'/></svg>")}
+#tenantReq .tr-grid .tr-btn:last-child:nth-child(odd){grid-column:1/-1;min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start}
 #tenantReq .tr-guest{background:#fbe8cc}#tenantReq .tr-guest::before{background:#7a4a12;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='8' r='3.5'/><path d='M5 20c.8-3.6 3.7-5.5 7-5.5s6.2 1.9 7 5.5'/></svg>")}
 #tenantReq .tr-mate{background:#ece3fb}#tenantReq .tr-mate::before{background:#5b2a9e;--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><circle cx='9' cy='8.5' r='3'/><path d='M3.5 19.5c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8'/><circle cx='16.5' cy='9' r='2.5'/><path d='M16 14.8c2.4 0 4.2 1.5 4.6 4.2'/></svg>")}
 #tenantReq .tr-out::before{--i:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13'/><path d='M10 12h10M16.5 8.5 20 12l-3.5 3.5'/></svg>")}
+#tenantReq .tr-txt{display:flex;flex-direction:column;gap:2px}#tenantReq .tr-txt small{font-size:10.5px;font-weight:500;color:#7d837f;line-height:1.3}
 #tenantReq .tr-note{margin:-8px 2px 18px;font-size:11.5px;color:#7d837f}
 #tenantConfirmBox.th-only>:not(.th-pick){display:none!important}
 .hh-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px}
@@ -310,7 +321,7 @@ body.tr-on .phone .tabs .tab[data-id=requests]{display:flex!important}
 .user-card.is-muted{opacity:.55}
 /* Hộp xác nhận: tên khoản dài (Phụ phí N người ở thêm…) xuống dòng, không đè số tiền (tester 18/11) */
 .confirm-info .user-info-row>span:first-child{flex:1 1 0;min-width:35%;white-space:normal;overflow-wrap:anywhere}
-.confirm-info .user-info-row>strong{flex:0 1 auto;max-width:65%;white-space:normal;overflow-wrap:anywhere}
+.confirm-info .user-info-row>strong{flex:0 1 auto;max-width:65%;white-space:normal;overflow-wrap:break-word}
 
 :is(#tenantHome2,#tenantReq) .th-money{flex-wrap:wrap}
 :is(#tenantHome2,#tenantReq) .th-credit{flex-basis:100%;font-size:12px;color:#2f6b4f;margin-top:-4px}
@@ -351,3 +362,49 @@ html.app-mode .phone .content{padding-bottom:calc(62px + 14px + 20px + env(safe-
 .pills:has(> [data-user-filter]){display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .pills:has(> [data-user-filter])::-webkit-scrollbar{display:none}
 .pills:has(> [data-user-filter]) > .pill{flex:1 0 auto}
+/* Tester 25/11: nút cuối trang (Gửi chủ nhà xác nhận) không nằm dưới thanh menu nổi khi cuộn tới */
+html.app-mode .phone .content { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+/* Hộp điều khoản lần đầu: ô tích không dính vào nút ở trên */
+.modal-actions+.user-check{margin-top:10px}
+/* Ô số đang chọn không chạm tên căn (quản lý có thêm cột Phụ trách nên cột hẹp) */
+.ht-grid.mine .ht-num.selected{margin-inline:4px}
+/* Hàng nút Rút lại / Sửa / Đóng thẳng hàng, cùng cao */
+.sent-sheet .modal-actions,.rp-detail .modal-actions{align-items:stretch}
+.sent-sheet .modal-actions>button,.rp-detail .modal-actions>button{margin:0!important;min-height:46px}
+
+/* Bảng nội dung hợp đồng: chữ bên trái một dòng, số bên phải xuống dòng gọn */
+.contract-full .entry>span:first-child,.rd-people .report .entry>span:first-child,.sent-sheet .report .entry>span:first-child{flex:0 0 auto;white-space:nowrap;padding-right:12px}
+.contract-full .entry>span:last-child,.rd-people .report .entry>span:last-child,.sent-sheet .report .entry>span:last-child{min-width:0;text-align:right;overflow-wrap:anywhere}
+.entry>span.cf-warn{color:#b83d39}
+.contract-terms.full .contract-terms-body{max-height:none}
+.rd-section .contract-review-actions{grid-template-columns:1fr 1fr}
+.rd-section .contract-review-actions button{min-height:44px;border-radius:999px!important;font:700 13px inherit;font-family:inherit;border:1px solid transparent}
+.rd-section .contract-review-actions button.save{background:var(--btn,#174a37);color:#fff}
+.rd-section .contract-review-actions button.danger-outline{background:#fff;color:#b83d39;border-color:#e9c4c0}
+.rd-section .contract-review-actions:has(#approveRoomContract){grid-template-columns:1fr 1.6fr}
+.modal-sheet .tenant-kv>span{flex:0 0 auto;white-space:nowrap;padding-right:12px}
+.modal-sheet .tenant-kv>strong{min-width:0;text-align:right;overflow-wrap:anywhere}
+.contract-full .report .entry,.sent-sheet .report .entry{padding:8px 0}
+/* Dòng việc, lịch sử: tên, giờ dài thì xuống dòng thứ hai, không cắt */
+#workCenter .work-row .work-title,#workCenter .work-row .work-sub{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+
+/* Bấm việc vào thẳng form: không nháy hộp phòng (1/12) */
+body.room-form-direct .modal-overlay:has(.rd-sheet) { visibility: hidden; }
+
+/* Chuẩn cửa sổ (CHUAN_HOP.md, 1/12): mọi hộp cùng một kiểu dòng: nhãn xám trái, giá trị đậm phải, cùng chiều cao, cùng cỡ chữ */
+.modal-sheet .user-info-row,.modal-sheet .tenant-kv,.modal-sheet .report>.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;font-size:13px}
+.modal-sheet .user-info-row>span:first-child,.modal-sheet .tenant-kv>span:first-child,.modal-sheet .report>.entry>span:first-child{color:#5b635e}
+.modal-sheet .user-info-row>strong,.modal-sheet .tenant-kv>strong{color:#18231f;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.modal-sheet .ci-big,.modal-sheet .mo-big{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
+.modal-sheet>.ci-sub{font-size:14px;font-weight:600}
+.modal-sheet .hop-steps .entry>span:last-child{font-weight:600;white-space:nowrap}
+.confirm-info .ci-photo{align-items:center;min-height:40px}
+.confirm-info .ci-photo>span{color:#5b635e;font-size:13px}
+.confirm-info .ci-photo img{width:88px;height:88px;border-radius:12px}
+.asset-detail>img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin:0 0 12px;cursor:zoom-in}
+.modal-sheet .hop-steps .entry>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.modal-sheet .hop-steps .entry>span:last-child{flex:none;font-size:12.5px;max-width:none}
+.modal-sheet .hop-steps .entry small{display:block;font-size:11px;color:#6f746f}
+
+/* Phản ánh: ba loại việc Hư hỏng / Vệ sinh / Trật tự trên một hàng (anh 01/12) */
+.pay-seg[data-kind] { grid-template-columns: repeat(3, 1fr); }
