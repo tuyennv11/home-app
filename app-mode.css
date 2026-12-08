@@ -251,6 +251,7 @@ html.app-mode .modal-sheet input[type=file]::file-selector-button { margin-right
 :is(#tenantHome2,#tenantReq) .th-money b{font-size:14px}
 :is(#tenantHome2,#tenantReq) .th-ok{color:#2f6b4f;font-weight:600;white-space:nowrap}
 :is(#tenantHome2,#tenantReq) .th-due{color:#c2453a;font-weight:700;white-space:nowrap}
+:is(#tenantHome2,#tenantReq) .th-soon{color:#2b2620;font-weight:700;white-space:nowrap}
 :is(#tenantHome2,#tenantReq) .th-amount{flex:none;font-weight:700;font-size:12px;color:var(--ink)}
 #tenantHome2 .th-actions{display:flex;gap:8px;margin:-6px 0 20px}
 #tenantHome2 .th-actions button{height:40px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid #ffffffcc;background:var(--glass-bg);box-shadow:var(--shadow);color:var(--ink);padding:0 16px}
@@ -408,3 +409,29 @@ body.room-form-direct .modal-overlay:has(.rd-sheet) { visibility: hidden; }
 
 /* Phản ánh: ba loại việc Hư hỏng / Vệ sinh / Trật tự trên một hàng (anh 01/12) */
 .pay-seg[data-kind] { grid-template-columns: repeat(3, 1fr); }
+/* vòng 8: khối "TỔNG QUAN THÁNG 10" và ô số mẫu của demo (chữ cố định) không dùng ở app thật */
+html.app-mode #home .hero,html.app-mode #home .metrics{display:none!important}
+/* vòng 8: nút "Ghi chi phí" cuối Thu chi không bị thanh dưới che */
+html.app-mode #finance > button.outline{margin-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+/* Vòng 10: lúc mới mở, số tiền còn là số cũ trong máy → làm mờ, không bấm được tới khi tải xong dữ liệu mới */
+html.home-loading #financeBody > :not(.fin-views), html.home-loading #reports .report, html.home-loading .th-money, html.home-loading #tenantDueCard { opacity: .35; pointer-events: none; }
+#financeBody > *, #reports .report, .th-money, #tenantDueCard { transition: opacity .2s; }
+/* vòng 13: nút Trả trước luôn ở dòng riêng (trước đây chữ dài thì rớt dòng sau khi tải, máy này cùng hàng máy kia xuống dòng) */
+.th-money:has(> .tenant-prepay)::after{content:"";flex-basis:100%;order:1;height:0}
+.th-money > .tenant-prepay{order:2}
+#financeBody > .fin-add-top{width:100%;margin:0 0 10px}
+/* vòng 13: dòng Sổ thu chi bấm mở được → có dấu › như mọi dòng bấm được */
+.work-row.fin-row[role=button]::after{content:"›";flex:none;margin-left:6px;color:#8a948e;font-size:18px;line-height:1}
+
+/* Vòng 13: máy QL — nút "Ghi chi phí" có lề đáy 88px (dành cho nút cuối trên thanh tab) làm hở to trước "Đề xuất chi" */
+html.app-mode #finance > button.outline:has(+ button.outline) { margin-bottom: 10px; }
+
+/* Vòng 14: nhóm lọc "Chi đang chờ" chỉ mở từ ô tổng; nút lọc của nó chỉ hiện khi đang chọn */
+#financeBody .pill[data-finance-filter="Chi đang chờ"]:not(.selected) { display: none; }
+
+/* vòng 17: dòng chuông khách không cắt chữ ("Nhắc: … $90 (05/06/20…") */
+.bell-row .work-title, .bell-row .work-sub { white-space: normal; overflow: visible; text-overflow: clip; }
+/* vòng 17: dòng Sổ có nút Đồng ý/Từ chối: chữ đủ, › cuối dòng, nút xuống dòng dưới */
+.fin-row:has(> .work-action) { flex-wrap: wrap; row-gap: 6px; }
+.fin-row:has(> .work-action)::before { content: ''; flex-basis: 100%; order: 2; height: 0; }
+.fin-row > .work-action { order: 3; }
