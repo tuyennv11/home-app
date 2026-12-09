@@ -1,6 +1,6 @@
 {
- "public/legacy/app.js": "611d0144c2fa69746120608f209e01203d46c232",
+ "public/legacy/app.js": "f5b3bce8e2cba8db9acc072a80d73f1f56b0737f",
  "public/legacy/styles.css": "af8afce6a419363ee3bd2bfe242d39a07bb9a710",
- "index.html": "393adddca2726fe9342b72c325acbbb3d9c686ca",
- "public/i18n-data.js": "7e1e8c8974d098a531e09d691e4f17798f64ed90"
+ "index.html": "f3188e6ce6afa04c91a7c3ca18cfb015059f66ee",
+ "public/i18n-data.js": "c3e0b2406ea8ee3a42a6fc7f5820bda99a50d820"
 }
