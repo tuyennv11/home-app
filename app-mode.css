@@ -102,7 +102,7 @@ html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > input[hi
 html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > label { grid-column: 1; grid-row: 1; } html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > select { grid-column: 2; grid-row: 1; } html.app-mode .modal-sheet .utility-row:has(> select[name^=umethod_]) > input { grid-column: 3; grid-row: 1; }
 html.app-mode .modal-sheet label.user-check, html.app-mode .modal-sheet .amenity-row label, html.app-mode .modal-sheet .utility-row label { margin: 0; }
 /* Điện nước ở Thêm phòng: mỗi loại một hàng (tên · cách tính · số tiền), đồng hồ thì thêm hàng chỉ số đầu | đơn giá */
-.u-box .u-line { display: grid; grid-template-columns: 40px minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px; align-items: center; margin-top: 8px; }
+.u-box .u-line { display: grid; grid-template-columns: minmax(40px, max-content) minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px; align-items: center; margin-top: 8px; }
 .u-box .u-name { font-size: 13px; font-weight: 700; color: #0f3527; }
 .u-box .u-line > div[hidden], .u-box [data-utility-meter][hidden] { display: none !important; }
 .u-box .u-meter { margin-left: 46px; }
@@ -474,3 +474,31 @@ nav.tabs .tab .tab-count{position:absolute;top:2px;left:calc(50% + 6px);min-widt
 .modal-overlay.guide-list .entry small{font-size:13px;color:#5b5348;font-weight:400}
 /* 09/12 anh: nút việc của khách (Thanh toán, Xem & ký…) to cho người già bấm */
 #tenantHome2 .work-action{height:auto;min-height:40px;padding:0 16px;font-size:14px;font-weight:700}
+/* Nút tròn cạnh Việc cần xử lý: Thông báo cho khách, Góp ý (không làm tiêu đề nhảy hàng ở cả VI/EN/KM) */
+#workCenter .work-head{flex-wrap:nowrap}
+#workCenter .work-head>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#workCenter .work-icon-btn{flex:none;width:36px;height:36px;padding:0;margin-left:0;display:grid;place-items:center;border-radius:50%}
+#workCenter .work-icon-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#workCenter .work-head .work-more{margin-left:auto}
+#workCenter .work-head .work-more ~ .work-icon-btn{margin-left:0}
+#workCenter .work-head .work-count + .work-icon-btn{margin-left:auto}
+#workCenter .work-head .app-fb-open{flex:none;margin-left:0;white-space:nowrap}
+#workCenter .work-head{gap:6px}
+@media (max-width:400px){
+  #workCenter .work-head{gap:4px}
+  #workCenter .work-head>span:first-child{font-size:19px}
+  #workCenter .work-icon-btn{width:32px;height:32px}
+  #workCenter .work-head .app-fb-open{padding:3px 8px}
+  #workCenter .work-head .work-more{padding-left:2px;padding-right:0}
+}
+/* Bong bóng mờ khi đang gõ: bấm xuyên xuống ô bên dưới, chỉ nút Tiếp / Đóng bấm được */
+.guide-tip.ghost{pointer-events:none}
+.guide-tip.ghost .guide-acts button{pointer-events:auto}
+.f-row:has(.date-hint){align-items:start}
+/* Bước điền hộp: chữ bong bóng không chặn ô bên dưới (bấm xuyên), nút Tiếp / Đóng vẫn bấm được */
+.guide-tip.pass{pointer-events:none}
+.guide-tip.pass .guide-acts button{pointer-events:auto}
+/* Hàng Điện / Nước cùng một cột tên cho thẳng hàng */
+.u-line{grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr)}
+.u-line .u-name{overflow-wrap:anywhere;line-height:1.15}
+.date-hint{margin-top:6px}
