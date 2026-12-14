@@ -427,7 +427,7 @@ html.home-loading #financeBody > :not(.fin-views), html.home-loading #reports .r
 html.app-mode #finance > button.outline:has(+ button.outline) { margin-bottom: 10px; }
 
 /* Vòng 14: nhóm lọc "Chi đang chờ" chỉ mở từ ô tổng; nút lọc của nó chỉ hiện khi đang chọn */
-#financeBody .pill[data-finance-filter="Chi đang chờ"]:not(.selected) { display: none; }
+#financeBody .pill[data-finance-filter="Chi đang chờ"]:not(.selected), #financeBody .pill[data-finance-filter="Chờ thu"]:not(.selected) { display: none; }
 
 /* vòng 17: dòng chuông khách không cắt chữ ("Nhắc: … $90 (05/06/20…") */
 .bell-row .work-title, .bell-row .work-sub { white-space: normal; overflow: visible; text-overflow: clip; }
@@ -502,3 +502,30 @@ nav.tabs .tab .tab-count{position:absolute;top:2px;left:calc(50% + 6px);min-widt
 .u-line{grid-template-columns:72px minmax(0,1.1fr) minmax(0,1fr)}
 .u-line .u-name{overflow-wrap:anywhere;line-height:1.15}
 .date-hint{margin-top:6px}
+
+/* Anh 14/12 – 5 agent phản biện trang tiền: chữ to, số đậm, dòng dễ bấm (giữ phong cách đá) */
+html.app-mode .phone .settle-person-head.cash-head{flex-direction:column;align-items:flex-start;gap:2px;cursor:pointer;margin-bottom:6px}
+html.app-mode .phone .settle-person-head.cash-head strong::after{content:' ›';color:#8a8f8a;font-weight:500}
+html.app-mode .phone .settle-person-head .cash-big{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:#0f3527;text-align:left}
+html.app-mode .phone .settle-kv{font-size:14px;color:#3f4a44;padding:9px 0;min-height:40px;align-items:center;border-top:1px solid #f1eadf;box-sizing:border-box}
+html.app-mode .phone .settle-kv b{font-size:14px}
+html.app-mode .phone .settle-kv.total{font-size:15px}
+html.app-mode .phone .settle-kv.total b{font-size:16px}
+html.app-mode .phone .fin-balance.cash-all,html.app-mode .phone .fin-balance.cash-dep{cursor:pointer;margin-bottom:8px}
+html.app-mode .phone .fin-balance.cash-all strong::after,html.app-mode .phone .fin-balance.cash-dep strong::after{content:' ›';color:#8a8f8a;font-weight:500;font-size:14px}
+html.app-mode .phone .fin-views button{font-size:13px;min-height:40px}
+html.app-mode .phone .fin-pills .pill{min-height:38px;font-size:13px}
+html.app-mode .phone .fin-pills .pill-count{font-size:11px}
+html.app-mode .phone .fin-limit{font-size:12px;color:#5b615c}
+html.app-mode .phone .fin-limit button{font-size:13px;padding:10px 8px;margin:-8px -4px}
+html.app-mode .phone #reports .report .entry>span:first-child{font-size:13px;color:#3f4a44}
+html.app-mode .phone #reports .report .entry>span:last-child{font-size:15px;font-weight:800}
+html.app-mode .phone #reports .report .entry>span:last-child:not([class]){color:#0f3527}
+html.app-mode .phone #reports .report .entry small{font-size:12px;color:#5b615c}
+html.app-mode .phone #reports .rp-row{font-size:13px}
+html.app-mode .phone #reports .rp-row small{font-size:11px}
+html.app-mode .phone .fin-amount.cocnote{color:#6f746f !important;font-weight:600;font-size:12px}
+html.app-mode .phone .settle-kv.settle-due{background:#e9f1ec;border-radius:10px;padding:10px 10px;margin:6px 0 2px;border-top:0}
+html.app-mode .phone .settle-kv.settle-due b{font-family:'Playfair Display',Georgia,serif;font-size:20px}
+/* Anh 14/12 (5 agent): Sổ thu chi không để nút Duyệt/Từ chối ngay trên dòng (dễ bấm nhầm khi cuộn); bấm dòng mở hộp có sẵn hai nút. Việc cần xử lý giữ nguyên nút nhanh. */
+html.app-mode .phone #financeBody .fin-row .work-action{display:none}
