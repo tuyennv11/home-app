@@ -529,3 +529,8 @@ html.app-mode .phone .settle-kv.settle-due{background:#e9f1ec;border-radius:10px
 html.app-mode .phone .settle-kv.settle-due b{font-family:'Playfair Display',Georgia,serif;font-size:20px}
 /* Anh 14/12 (5 agent): Sổ thu chi không để nút Duyệt/Từ chối ngay trên dòng (dễ bấm nhầm khi cuộn); bấm dòng mở hộp có sẵn hai nút. Việc cần xử lý giữ nguyên nút nhanh. */
 html.app-mode .phone #financeBody .fin-row .work-action{display:none}
+
+/* Mã phòng: chữ viết tắt của căn đứng trước ô gõ số (anh chốt 18/12) */
+.room-prefix { display: flex; align-items: center; gap: 6px; }
+.room-prefix > span { font-weight: 700; color: var(--ink, #1f3a2c); white-space: nowrap; }
+.room-prefix > input { flex: 1; min-width: 0; }
